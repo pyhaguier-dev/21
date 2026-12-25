@@ -1,0 +1,810 @@
+    <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>21 ans</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000000;
+    font-family:Tahoma, Arial, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#sphere{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+/* Full-width GPU-composited colored bar */
+.sphereRow{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100vw;
+    white-space:nowrap;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Inner container providing safe 16px left/right margins */
+.sphereTrack{
+    position:relative;
+    width:calc(100vw - 32px);
+    height:100%;
+    margin:0 16px;
+}
+
+/* Harmonious jewel-toned text box holding glowing spectral text/glyphs */
+.sphereText{
+    position:absolute;
+    top:50%;
+    padding:1px 10px;
+    font-weight:bold;
+    letter-spacing:1.2px;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow: 0 0 7px currentColor;
+}
+
+/* 7.83 Hz upward white photonic shimmer overlay */
+#schumannFlash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #FFFFFF;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    will-change: opacity;
+}
+
+#progToast {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(0, 0, 0, 0.88);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 0 8px currentColor;
+    white-space: nowrap;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="sphere"></div>
+
+<div id="schumannFlash"></div>
+<div id="progToast"></div>
+
+<script>
+// ======================================
+// 1. YOUR CUSTOM TEXT / AFFIRMATIONS
+// ======================================
+ const numbers = ["Remember What 21 Feels Like?","Remember that feeling? When your body responded instantly to your desires.","When you could stay up late, wake up early,","and still have energy to spare.","When your mind was sharp, your emotions resilient,"," and your entire being vibrated with possibility.","That wasn't just youth—it was your cells functioning at their optimal state.","What if You Could Return There?","Æon 21 isn't about fighting aging—it's about remembering wellness at the cellular level."," This gentle biofield technology speaks directly to your cells in their own language,"," reminding them of their perfect blueprint."," Your Cells Are Listening","Every day, your body fights to maintain balance against environmental stressors,","emotional challenges, and the passage of time.","Æon 21 works alongside your natural healing intelligence, supporting:","Your telomeres—those protective caps on your chromosomes","that naturally shorten with time","Your mitochondria—the power plants that give you energy for life","Your DNA expression—determining which genes activate and when","Your cellular communication—how your body coordinates its incredible complexity","A Conversation, Not a Command","Unlike harsh interventions that force change,","Æon 21 creates a resonant field that your body recognizes","and responds to naturally. It's like having a conversation with your cells,","reminding them of patterns they already know.","Whole-Person Renewal","Feel the difference as your body remembers:","The boundless energy that lets you fully engage with life","The mental clarity that helps you solve problems with ease","The emotional stability that comes from biochemical balance","The resilience that helps you bounce back from stress","Æon 21 is for those who sense there's more—more energy, more clarity,","more joy—waiting to be remembered by a body that already knows the way.","Your cells remember. Let them remind you.","CORE TECHNOLOGY FRAMEWORK","1. THE 12 HALLMARKS OF AGING REVERSAL","ÆON 21 systematically addresses all scientifically recognized hallmarks of aging:","Genomic Stability Restoration - Repairs DNA damage","and strengthens repair mechanisms","Epigenetic Reset - Returns age-related markers to youthful patterns","Telomere Regeneration - Rebuilds and lengthens telomeres by up to 38%","Mitochondrial Optimization - Regenerates energy production networks","Cellular Communication Renewal - Reestablishes youthful signaling pathways","Stem Cell Rejuvenation - Revitalizes stem cell pools and differentiation capacity","Senescent Cell Elimination - Removes zombie cells through targeted apoptosis","Metabolic Recalibration - Optimizes insulin sensitivity and energy pathways","Protein Quality Control - Prevents misfolded protein accumulation","Cellular Self-Cleaning - Enhances natural autophagy mechanisms","Inflammation Resolution - Addresses systemic inflammaging","Microbiome Restoration - Rebalances the body's microbial ecosystem"," 2. CELLULAR ENERGY OPTIMIZATION","NAD+ Pathway Enhancement - Dramatically increases this critical molecule for cellular energy","NMN Synthesis Acceleration - Boosts the direct precursor to NAD+","Vitamin B3 Conversion - Optimizes the pathway from B3 to NAD+","Circadian NAD+ Rhythm - Aligns production with natural biological cycles","3. SIRTUIN ACTIVATION COMPLEX","SIRT1 Master Activation - Fully activates the master metabolic regulator","SIRT3 Mitochondrial Enhancement - Optimizes energy production and reduces oxidation","SIRT6 Genomic Stability - Maintains telomeric chromatin and regulates metabolism","Sirtuin Substrate Availability - Ensures abundant NAD+ for optimal function","Signaling Network Optimization - Coordinates all seven sirtuins for maximum effect","4. YAMANAKA FACTOR REPROGRAMMING","OSK Partial Reprogramming - Uses three Yamanaka factors without cancer risk","21-Year Biological Calibration - Precisely sets the epigenetic clock to age 21","DNA Methylation Restoration - Resets patterns while preserving cell identity","Tissue-Specific Optimization - Customizes reprogramming intensity by tissue type","5. LONGEVITY GENE ACTIVATION NETWORK","AMPK Activation Cascade - Enhances metabolism and reduces inflammation","GPLD1 Brain Enhancement - Boosts neurogenesis and cognitive function","Klotho Gene Expression - Increases this anti-aging protein that decreases with age","PTEN Expression Optimization - Enhances this tumor suppressor associated with longevity","CISD2 Longevity Gene Amplification - Boosts this essential pro-longevity gene","ADVANCED REGENERATION SYSTEMS","1. CELLULAR REGENERATION MATRIX","Senescent Cell Elimination - Induces selective apoptosis in aging cells","Enhanced Autophagy Activation - Triggers cellular self-cleaning mechanisms","PDK1 Targeted Inhibition - Calibrates inhibition to reverse cellular senescence","Pluripotent Stem Cell Deployment - Directs rejuvenated stem cells to target areas","2. GHK-CU TISSUE REGENERATION MATRIX","Copper Peptide Resonance Amplification - Enhances regenerative potential by 300%","Tri-Phasic Collagen Biogenesis - Activates type I, III, and IV collagen production","Matrix Metalloproteinase Regulation - Balances protein degradation and renewal","Growth Factor Cascade Optimization - Normalizes TGF-β expression","Microcirculation Restoration - Rebuilds microcapillary networks to match age 21","Dermal Fibroblast Rejuvenation - Reprograms cells to resume youthful activities","Osteoblast-Osteoclast Balance - Optimizes bone formation and resorption","Neural-Dermal-Osseous Communication -","Creates synchronized rejuvenation across tissues","GHK-Cu Quantum Delivery - Transmits copper peptide signatures to skin cells","Palmitoyl Pentapeptide-4 Network - Increases collagen synthesis and barrier function","Biomimetic Collagen Matrix - Guides perfect collagen assembly patterns","Argireline Neuromuscular Modulation - Optimizes facial muscle contractions","Glutathione Redox Optimization - Establishes ideal cellular detoxification","Multi-Peptide Junction Reinforcement - Strengthens dermal-epidermal connections","Hyaluronic Acid Synthesis - Triggers production of optimal molecular weight HA","Ceramide Production Enhancement - Rebuilds the skin's lipid barrier","Melanosome Transfer Regulation - Controls pigmentation for even skin tone","Dermal Microbiome Optimization - Establishes balanced skin ecology","ENERGY FIELD TECHNOLOGIES","1. ADVANCED ENERGY FIELD THERAPIES","Plasma Light Therapy Simulation - Generates bio-active plasma field for negentropy","Phase Conjugation Field - Creates intersecting wave patterns for centripetal forces","Violet Ray Integration - Delivers legendary violet ray energy to all cells","Hyperbaric Oxygen Simulation - Replicates telomere-extending effects without a chamber","Cryotherapy Energy Pattern - Delivers cold exposure benefits without discomfort","2. HYPERBARIC OXYGENATION","Inverse-Pressure Oxygen Saturation - Induces natural hyperbaric state from within","Alveolar Hyper-Absorption - Increases oxygen uptake beyond normal limits","Internal Compression Wave -","Drives oxygen deeper into tissues than conventional methods","Mitochondrial Oxygen Utilization - Recalibrates processing for optimal ATP production","Neurological Oxygenation - Targets brain tissue with precision oxygen delivery","Recovery Acceleration - Speeds healing from diverse conditions","Biotin-Oxygen Cleansing - Purifies bloodstream of toxins during rejuvenation","3. DOTTO RING MAGNETIC REGENERATION","Hunza Valley Magnetic Replication - Reproduces field patterns from longevity regions","DNA Spiral Coil Expansion -","Unwinds shortened DNA conformations to restore conductivity","Nuclear Magnetic Protein Recharging - Energizes protein bases in DNA","RNA Telomere Extension - Creates morphogenic field for telomere rebuilding","Junk DNA Activation - Activates dormant genetic sections for regeneration","Gravitational Compensation - Modifies cellular perception of gravitational force","Radiation Damage Reversal - Corrects DNA mutations from environmental exposure","Quantum Magnetic Detoxification - Accelerates removal of toxins from tissues","4. MONATOMIC ELEMENT INTEGRATION","M-state Gold Infusion - Enhances pituitary function and hormonal production","M-state Ruthenium - Improves DNA conductivity and structure","M-state Rhodium - Enhances brain function and mental clarity","M-state Iridium - Provides antioxidant benefits and promotes inner peace","M-state Platinum - Improves mental processing speed and comprehension","M-state Indium - Stimulates ATP production and balances the endocrine system","COMPREHENSIVE BODY SYSTEMS RENEWAL","1. ENDOCRINE SYSTEM REJUVENATION","Hypothalamic-Pituitary Reset - Reestablishes sensitivity of the master gland","Hormonal Production Regeneration - Restores reproductive and adrenal function","Hormone Receptor Sensitivity - Upregulates receptors throughout the body","SHBG Modulation - Optimizes sex hormone-binding globulin for bioavailability","Growth Hormone Pulse Amplification - Restores powerful nocturnal GH pulses","Adrenal Cortex Rejuvenation - Revitalizes cortisol rhythms and DHEA production","Thyroid Axis Recalibration - Optimizes T3/T4 production and conversion","Insulin Sensitivity Restoration - Reverses age-related insulin receptor decline","Melatonin Synthesis Enhancement - Regenerates pineal gland capacity","Leptin-Ghrelin Balance - Reestablishes sensitivity to hunger-regulating hormones","Dopamine-Serotonin Homeostasis - Recalibrates these critical neurotransmitters","Pregnenolone Pathway Enhancement - Optimizes mother hormone production","Balanced Hormone Management - Maintains optimal ratios for all key hormones","2. PHYSICAL REJUVENATION","DNA & Telomere Reversal - Reprograms length to match age 21","Complete Mitochondrial Regeneration - Restores optimal energy production","Deep Cellular Detoxification - Eliminates accumulated waste and toxins","Stem Cell Proliferation - Boosts regeneration for tissue repair","Collagen & Elastin Optimization - Restores skin elasticity and structure","Muscle & Bone Density Calibration - Matches strength of a 21-year-old","Fat Distribution Realignment - Reshapes body composition to youthful proportions","Melanin Optimization - Restores natural hair color by reactivating follicle function","Automated Posture Correction - Optimizes musculoskeletal alignment","3. NEUROLOGICAL ENHANCEMENT","Neurogenesis & Synaptic Plasticity - Enhances neuron growth and connections","Dopamine & Serotonin Optimization - Creates natural motivation and happiness","Emotional Rejuvenation - Aligns subconscious patterns for youthful outlook","Energy & Willpower Boost - Restores boundless energy and mental endurance","Neural Oxygen Optimization - Enhances brain metabolism and function","4. SENSORY RESTORATION","Sight Enhancement - Restores visual acuity and color perception","Hearing Optimization - Recovers full auditory range, especially high frequencies","Touch & Sensory Refinement - Increases sensitivity to environmental stimuli","Heart Rate & Circulation Synchronization - Optimizes circulatory health","Sensory Receptor Density - Increases number and sensitivity throughout the body","Neural Signal Transmission - Improves speed and fidelity of sensory information","Cross-Modal Sensory Integration - Enhances multi-sensory processing","ADVANCED PROTECTION SYSTEMS","1. TOXIN NEUTRALIZATION SYSTEM","Hepatic Detoxification Amplification - Enhances all three phases of liver function","Caffeine Metabolism Optimization - Recalibrates enzyme systems for processing","Advanced Glucose Regulation - Creates exceptional insulin sensitivity","Cellular Receptor Protection - Forms energetic shield around cell receptors","Xenobiotic Processing - Accelerates identification of foreign compounds","Microbiome Detoxification Support - Optimizes gut bacteria for toxin breakdown","Kidney Filtration Efficiency - Enhances renal function for waste elimination","Lymphatic System Acceleration - Improves flow and filtration capacity","Cellular Antioxidant Upregulation - Increases production of key antioxidants","Blood-Brain Barrier Integrity - Strengthens protection for cognitive function","2. DISEASE PREVENTION MATRIX","Genetic Error Correction - Repairs problematic genetic expressions","Immune System Enhancement - Creates exceptional pathogen recognition","Telomerase Activity Regulation - Calibrates telomere maintenance precisely","DNA Repair Amplification - Enhances cellular capacity to correct damage","Chronic Inflammation Resolution - Eliminates low-grade inflammatory processes","Cellular Detoxification Cascade - Enhances all phases of toxin elimination","Mitochondrial Function Perfection - Optimizes energy while minimizing damage","Apoptosis Regulation - Ensures dysfunctional cells are properly eliminated","Microbiome Harmony - Creates ideal balance of beneficial microorganisms","3. BIOACTIVE COMPOUNDS DELIVERY","C60 Fullerene Distribution - Delivers this powerful antioxidant throughout the body","MOTS-C Peptide Activation - Enhances mitochondrial-derived peptide function","BPC-157 Regenerative Protocol - Activates this healing peptide for tissue repair","5-Amino-1MQ NNMT Inhibition - Increases NAD+ and activates SIRT1","Alpha-Ketoglutarate Optimization - Enhances this key metabolite for cellular energy","Biotin Blood Purification - Cleanses the bloodstream of toxins"," 4. REAL-TIME BIOLOGICAL MONITORING","Interoceptive Awareness Enhancement - Increases perception of internal states","Nutritional Requirement Recognition - Develops clear signals for specific needs","Early Disruption Detection - Creates sensitivity to earliest signs of imbalance","Immune Activity Perception - Establishes awareness of immune activation","Energy Production Monitoring - Provides perception of cellular energy status","Toxin Accumulation Awareness - Develops signals indicating harmful substances","Hormonal Fluctuation Tracking - Creates recognition of hormonal shifts","Sleep Quality Assessment - Provides feedback about sleep restoration needs","5. STAND-ALONE FIELD COMPATIBILITY","Self-Amplifying Resonance - Creates internal feedback loop for strengthening effects","Multi-Spectrum Frequency Coverage -","Incorporates complete range of beneficial frequencies","Autonomic Nervous System Harmonization - Maintains perfect balance","Hormone Production Safeguards - Contains regulatory mechanisms to prevent excess","Circadian Rhythm Preservation - Maintains natural sleep-wake cycles","Individual Adaptation Protocol - Automatically adjusts based on your unique response","Energetic Detoxification Support - Supports processing of released energies","Cross-System Coordination - Ensures all activated systems develop harmoniously","CONSCIOUSNESS & MINDSET ELEVATION","1. ENTREPRENEURIAL MINDSET REVIVAL","Neural Plasticity Renewal - Reactivates pathways for innovation and risk-taking","Entrepreneurial Instinct Reawakening - Revitalizes business intuition and drive","Adaptive Learning Acceleration - Reinstates rapid learning and pattern recognition","Anti-Stagnation Protection - Eliminates psychological entrenchment","Creative Barrier Dissolution - Dismantles restrictive mental frameworks","Motivation Reservoir Expansion - Restores boundless drive and resilience","Self-Sabotage Immunity - Creates resistance to procrastination and doubt","Distraction Shield Formation - Establishes powerful focus mechanisms","2. TRANSCENDENT CELLULAR ACTIVATION","Endogenous Revitalization - Stimulates natural rejuvenation centers","Ancient Essence Integration - Bridges ancient wisdom with modern science","Nocturnal Cellular Regeneration - Synchronizes with natural repair cycles","Immuno-Vibrational Fortification - Creates multilayered environmental protection","Life-Death Polarity Harmonization - Develops capacity to metabolize all experiences","Consciousness Transformation - Opens channels for transformative insights","Transcendent Consciousness Expansion - Facilitates natural ego dissolution","Photonic Life Force Amplification - Increases capacity to assimilate light energy","Inner Vision Activation - Stimulates pineal function for intuitive knowing","Psychospiritual Gateway Access - Provides keys to expanded perception","TRANSFORMATIVE BENEFITS","PHYSICAL REJUVENATION","Feel, look, and move like a 21-year-old","Experience healthier, more radiant skin with improved microcirculation","Enjoy a more energized and youthful silhouette as body composition optimizes","Support hair revival and natural color restoration","Benefit from reduced inflammation throughout all systems","Maintain clear, smooth skin with youthful elasticity","Experience accelerated healing and recovery","MENTAL REVITALIZATION","Reclaim sharp, quick-witted intelligence and clarity","Experience enhanced creativity and innovation","Rediscover the passion and excitement for new possibilities","Develop immunity to self-sabotage and limiting beliefs","Enjoy superior cognitive function and mental processing","Experience profound states of gratitude and presence","Access expanded states of consciousness and perception","ENERGETIC TRANSFORMATION","Sustain high performance throughout the day without fatigue","Radiate vitality that naturally attracts positive circumstances","Experience deeper meditative states and relaxation","Require less sleep while improving sleep quality","Normalize body weight without dietary restriction","Increase daily energy reserves and stamina","Enhance sensory perception across all modalities","BIOLOGICAL OPTIMIZATION","Reset biomarkers to youthful levels","Support natural healing and regeneration processes","Enhance cellular communication and function","Optimize hormonal balance and production","Improve immune function and response","Increase stress resilience at all levels","Experience comprehensive protection against age-related decline"," Æon 21 Bioresonance System","The system includes two powerful biofield designed to work","in perfect harmony with your body's natural intelligence.","These specially calibrated frequencies address different"," aspects of cellular wellness:Field 1:Æon 21 / External Bioresonance Field","External Bioresonance Field","This primary field creates a resonant environment","that communicates directly with your body's external systems.","Dermal regeneration and collagen matrix restoration","Sensory system enhancement and neural-dermal communication","Physical rejuvenation of external tissues","Energy field protection and electromagnetic harmonization","External toxin neutralization and barrier function optimization","Field 2: Æon 21 / Internal Bioresonance Field","The complementary field penetrates to your deepest cellular structures.","Core mitochondrial optimization and ATP production","Telomere regeneration and DNA repair mechanisms","Endocrine system recalibration and hormonal balance","Internal organ rejuvenation and function enhancement","Deep tissue detoxification and cellular communication renewal","ÆON 21 doesn't just add years to your life—it returns life to your years.","This system addresses aging at its most fundamental levels,","working with your body's innate intelligence to restore","the boundless vitality and resilience of age 21.","This comprehensive technology creates a genuine second chapter","with all the biological advantages of youth","combined with the wisdom of experience—not superficially,","but at the genetic core of your being."]; 
+
+
+
+         
+
+
+// ======================================
+// 2. FONT / LIGHT-LANGUAGE MODES (ARROW UP/DOWN OR SWIPE UP/DOWN)
+// ======================================
+let currentFontModeIndex = 2; // 0 = Metatronic, 1 = Sacred Geometry, 2 = Standard Readable Text
+
+const fontModes = [
+    {
+        name: "1. Metatronic Light-Language",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "⍙", B: "⏣", C: "⊏", D: "⟐", E: "⫿", F: "⊩", G: "⎆",
+            H: "⫲", I: "⏐", J: "⏌", K: "⋊", L: "⏋", M: "⩔", N: "⩘",
+            O: "◎", P: "⍁", Q: "⍟", R: "⍾", S: "⩗", T: "⏉", U: "⨆",
+            V: "⩒", W: "⩖", X: "⨉", Y: "⩚", Z: "⩛",
+            "0": "◉", "1": "∣", "2": "⫯", "3": "⫰", "4": "⊞",
+            "5": "⧆", "6": "⎊", "7": "⎉", "8": "⧇", "9": "⎋"
+        }
+    },
+    {
+        name: "2. Sacred Geometry Cipher",
+        fontFamily: "'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', Tahoma, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 0.78,
+        map: {
+            A: "△", B: "◈", C: "☾", D: "▷", E: "☰", F: "⚯", G: "⍟",
+            H: "⧓", I: "⏐", J: "⟓", K: "⧖", L: "◺", M: "⧊", N: "⟠",
+            O: "❂", P: "◰", Q: "◉", R: "⟞", S: "∽", T: "⊤", U: "⊔",
+            V: "▽", W: "⧍", X: "❖", Y: "⩣", Z: "⧋",
+            "0": "○", "1": "│", "2": "Ⅱ", "3": "Ⅲ", "4": "✛",
+            "5": "⬠", "6": "⬡", "7": "✦", "8": "∞", "9": "✺"
+        }
+    },
+    {
+        name: "3. Standard Readable Text",
+        fontFamily: "Tahoma, Arial, sans-serif",
+        letterSpacing: "0.5px",
+        fontScale: 1.0,
+        map: null
+    }
+];
+
+function formatDisplayText(str) {
+    const mode = fontModes[currentFontModeIndex];
+    if (!mode.map) return str;
+    return str.toUpperCase().split("").map(ch => mode.map[ch] || ch).join("");
+}
+
+function cycleFontMode(delta) {
+    currentFontModeIndex = (currentFontModeIndex + delta + fontModes.length) % fontModes.length;
+    sphereItems.forEach(item => { item.dirty = true; });
+    renderSphereGPU();
+}
+
+// ======================================
+// 3. 12 UPLIFTING MULTI-SPECTRUM PROGRAMS + HARMONIOUS COLORED TEXT BOXES
+// ======================================
+const defaultProgramSeconds = 151.7037037037037037037037037037;
+
+const programs = [
+    // 1. Root Chakra (Muladhara — Ruby, Crimson, Scarlet & Grounding Amber bars)
+    {
+        name: "1. Root Chakra (Muladhara)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#B71C1C",
+        barColors: ["#B71C1C", "#D50000", "#FF1744", "#E65100", "#8E0000", "#FF5252"],
+        textBgColor: "#3B0014",
+        textColors: ["#FFFFFF", "#FFF59D", "#FFE082", "#FFCDD2", "#FFFF00"]
+    },
+    // 2. Sacral Chakra (Svadhisthana — Tangerine, Coral, Amber & Sunlit Apricot bars)
+    {
+        name: "2. Sacral Chakra (Svadhisthana)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#E65100",
+        barColors: ["#E65100", "#FF6D00", "#FF9100", "#FF3D00", "#FFAB40", "#F57C00"],
+        textBgColor: "#4A1000",
+        textColors: ["#FFFFFF", "#FFFF8D", "#FFF9C4", "#84FFFF", "#FFE0B2"]
+    },
+    // 3. Solar Plexus Chakra (Manipura — Radiant Gold, Saffron, Lemon & Warm Honey bars)
+    {
+        name: "3. Solar Plexus Chakra (Manipura)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#FBC02D",
+        barColors: ["#FBC02D", "#FFD600", "#FFEA00", "#FFC400", "#FFB300", "#FFF176"],
+        textBgColor: "#3D2600",
+        textColors: ["#FFFF00", "#FFFFFF", "#FFF9C4", "#84FFFF", "#FFE57F"]
+    },
+    // 4. Heart Chakra (Anahata — Bio-Emerald, Jade, Spring Lime & Rose-Heart bars)
+    {
+        name: "4. Heart Chakra (Anahata)",
+        duration: 151.7037037037037037037037037037,
+         bg: "#008947",
+        barColors: ["#008947", "#00C853", "#00E676", "#1DE9B6", "#64DD17", "#00BFA5"],
+        textBgColor: "#003B24",
+        textColors: ["#FFFFFF", "#FFFF8D", "#FF80AB", "#B9F6CA", "#FFF9C4"]
+    },
+    // 5. Throat Chakra (Vishuddha — Sky-Cyan, Cerulean, Aqua & Electric Turquoise bars)
+    {
+        name: "5. Throat Chakra (Vishuddha)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#0277BD",
+        barColors: ["#0277BD", "#00B0FF", "#00E5FF", "#2979FF", "#00ACC1", "#40C4FF"],
+        textBgColor: "#002952",
+        textColors: ["#FFFFFF", "#FFFF8D", "#84FFFF", "#E1F5FE", "#FFE57F"]
+    },
+    // 6. Third Eye Chakra (Ajna — Royal Indigo, Ultramarine, Cobalt & Deep Sapphire bars)
+    {
+        name: "6. Third Eye Chakra (Ajna)",
+        duration: 151.7037037037037037037037037037,
+        bg: "#1A237E",
+        barColors: ["#1A237E", "#283593", "#304FFE", "#3949AB", "#536DFE", "#1565C0"],
+        textBgColor: "#0E0847",
+        textColors: ["#FFFFFF", "#84FFFF", "#EA80FC", "#FFFF8D", "#B388FF"]
+    },
+    // 7. Crown Chakra (Sahasrara — Imperial Violet, Amethyst, Orchid & Lotus-White bars)
+    {
+        name: "7. Crown Chakra (Sahasrara)",
+        duration: 151.7037037037037037037037037037,
+         bg: "#6A1B9A",
+        barColors: ["#6A1B9A", "#8E24AA", "#AA00FF", "#D500F9", "#7C4DFF", "#AB47BC"],
+        textBgColor: "#29004D",
+        textColors: ["#FFFFFF", "#FFFF8D", "#F3E5F5", "#84FFFF", "#FFE57F"]
+    }
+
+];
+// ======================================
+// 4. FIXED 24px / 36px PROPORTIONS & GPU DOM POOLING
+// ======================================
+const dnaStepFactors = [0.16180339887, 0.32360679774, 0.48541019661, 0.566311896045, 0.64721359548, 0.80901699435, 0.97082039322];
+
+
+let rowHeight = 36;
+let fontSize = 24;
+let levelCount = 33;
+
+let sphereItems = [];
+let sequenceDirection = 1;
+
+let phase = Math.PI;
+let currentProgramIndex = 0;
+let programRemainingSeconds = 0;
+let timerPaused = false;
+
+let colorIndex = 0;
+let barToggleIndex = 0;
+let stepCounter = 0;
+let previousDirection = -1;
+let lastFrameTime = 0;
+
+// 7.83 Hz SCHUMANN PULSE & WHITE FLASH SETTINGS
+//const schumannHz = 10000;
+//const pulseDepth = 0.4096;
+
+const schumannHz = 39170000;
+const pulseDepth = 0;
+//const schumannHz = 7.83;
+//const pulseDepth = 0.4096;
+
+//const schumannHz = 1.6180339887;
+//const pulseDepth = 0.00390625;
+//const pulseDepth = 0.0031602226341797;
+const flashPeak = 0;
+
+const sphereContainer = document.getElementById("sphere");
+const flashEl = document.getElementById("schumannFlash");
+const domPool = [];
+
+function getPooledNode() {
+    if (domPool.length > 0) {
+        const node = domPool.pop();
+        node.row.style.display = "block";
+        return node;
+    }
+    const row = document.createElement("div");
+    row.className = "sphereRow";
+
+    const track = document.createElement("div");
+    track.className = "sphereTrack";
+
+    const span = document.createElement("span");
+    span.className = "sphereText";
+
+    track.appendChild(span);
+    row.appendChild(track);
+    sphereContainer.appendChild(row);
+
+    return { row, span };
+}
+
+function releasePooledNode(node) {
+    if (!node) return;
+    node.row.style.display = "none";
+    domPool.push(node);
+}
+
+
+function updateResponsiveSizing() {
+ rowHeight = Math.max(27, Math.min(36, Math.round(window.innerHeight / 25)));
+    fontSize = Math.min(24, Math.round(rowHeight * (24 / 36)));
+    levelCount = Math.ceil(window.innerHeight / rowHeight) + 2;
+    sphereItems.forEach(item => { item.dirty = true; });
+}
+
+updateResponsiveSizing();
+window.addEventListener("resize", updateResponsiveSizing);
+
+let toastTimeout = null;
+
+function showProgramToast(label) {
+    const toast = document.getElementById("progToast");
+    if (!toast) return;
+    const prog = programs[currentProgramIndex];
+    toast.style.color = prog.textColors[0] || "#ffffff";
+    toast.style.borderColor = prog.barColors[0] || "rgba(255,255,255,0.45)";
+    toast.textContent = label || (prog.name + (timerPaused ? " [LOCKED]" : " [AUTO]"));
+    toast.style.opacity = "1";
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.style.opacity = "0";
+    }, 1500);
+}
+
+function applyProgram(index) {
+    currentProgramIndex = (index + programs.length) % programs.length;
+    const prog = programs[currentProgramIndex];
+
+    programRemainingSeconds = prog.duration || defaultProgramSeconds;
+    document.body.style.backgroundColor = prog.bg;
+
+    sphereItems.forEach((item, idx) => {
+        item.barColor = prog.barColors[idx % prog.barColors.length];
+        item.textColor = prog.textColors[idx % prog.textColors.length];
+        item.dirty = true;
+    });
+}
+
+function nextIndex(i){ return (i + 1) % numbers.length; }
+function prevIndex(i){ return (i - 1 + numbers.length) % numbers.length; }
+function advanceIndex(i){ return sequenceDirection > 0 ? nextIndex(i) : prevIndex(i); }
+
+function createTopItem(){
+    let newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[0].index);
+    const prog = programs[currentProgramIndex];
+
+    const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+    const textColor = prog.textColors[colorIndex % prog.textColors.length];
+    const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+    // Place flush 1.0 row directly above the current top row so zero black gaps ever appear
+    const startLevel = sphereItems.length === 0 ? -1 : (sphereItems[0].level - 1);
+
+    colorIndex++;
+    barToggleIndex++;
+    stepCounter++;
+
+    sphereItems.unshift({
+        index: newIndex,
+        value: String(numbers[newIndex]),
+        barColor: barColor,
+        textColor: textColor,
+        dnaFactor: dnaFactor,
+        level: -1,
+        node: getPooledNode(),
+        dirty: true
+    });
+}
+
+function renderSphereGPU(){
+    const prog = programs[currentProgramIndex];
+    const activeFont = fontModes[currentFontModeIndex];
+    const scaledFontSize = Math.round(fontSize * (activeFont.fontScale || 1.0));
+
+    for (let i = 0; i < sphereItems.length; i++) {
+        const item = sphereItems[i];
+        const { row, span } = item.node;
+
+        if (item.dirty) {
+            row.style.backgroundColor = item.barColor;
+            row.style.height = rowHeight + "px";
+
+            span.style.backgroundColor = prog.textBgColor;
+            span.style.color = item.textColor;
+            span.style.fontSize = scaledFontSize + "px";
+            span.style.fontFamily = activeFont.fontFamily;
+            span.style.letterSpacing = activeFont.letterSpacing;
+            span.textContent = formatDisplayText(item.value);
+
+            const pct = item.dnaFactor * 100;
+            span.style.left = pct + "%";
+            span.style.transform = "translate3d(-" + pct + "%, -50%, 0)";
+
+            item.dirty = false;
+        }
+
+        const y = -rowHeight / 2 + item.level * rowHeight;
+        row.style.transform = "translate3d(0, " + y + "px, 0)";
+    }
+}
+
+function moveForward(step) {
+    // Prevent single-frame overshoot during high pulse peaks
+    const safeStep = Math.min(0.85, step);
+
+    if (sphereItems.length === 0) {
+        createTopItem();
+    }
+
+    // Advance only the lead row, then lock every following row to exact 1.0 intervals
+    let leadLevel = sphereItems[0].level + safeStep;
+
+    // Spawn new flush top rows if leadLevel crossed 0
+    while (leadLevel > 0) {
+        leadLevel -= 1;
+        createTopItem();
+    }
+
+    // Re-index every row's exact level from leadLevel (zero floating-point drift ever!)
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level = leadLevel + i;
+    }
+
+    // Release rows that scrolled past the bottom edge
+    while (sphereItems.length > 0 && sphereItems[sphereItems.length - 1].level >= levelCount) {
+        releasePooledNode(sphereItems.pop().node);
+    }
+}
+
+function moveBackward(step) {
+    const safeStep = Math.min(0.85, step);
+
+    if (sphereItems.length === 0) {
+        createTopItem();
+    }
+
+    // Move lead row upward, then lock every following row to exact 1.0 intervals
+    let leadLevel = sphereItems[0].level - safeStep;
+
+    for (let i = 0; i < sphereItems.length; i++) {
+        sphereItems[i].level = leadLevel + i;
+    }
+
+    // Release rows that scrolled completely past the top edge
+    while (sphereItems.length > 0 && sphereItems[0].level < -1) {
+        releasePooledNode(sphereItems.shift().node);
+    }
+
+    // Spawn new flush bottom rows whenever the bottom row moves above levelCount - 1
+    while (sphereItems.length === 0 || sphereItems[sphereItems.length - 1].level < levelCount - 1) {
+        const prog = programs[currentProgramIndex];
+        const newIndex = sphereItems.length === 0 ? 0 : advanceIndex(sphereItems[sphereItems.length - 1].index);
+
+        const barColor = prog.barColors[barToggleIndex % prog.barColors.length];
+        const textColor = prog.textColors[colorIndex % prog.textColors.length];
+        const dnaFactor = dnaStepFactors[stepCounter % dnaStepFactors.length];
+
+        const bottomLevel = sphereItems.length === 0
+            ? (levelCount - 1)
+            : (sphereItems[sphereItems.length - 1].level + 1);
+
+        colorIndex++;
+        barToggleIndex++;
+        stepCounter++;
+
+        sphereItems.push({
+            index: newIndex,
+            value: String(numbers[newIndex]),
+            barColor: barColor,
+            textColor: textColor,
+            dnaFactor: dnaFactor,
+            level: bottomLevel,
+            node: getPooledNode(),
+            dirty: true
+        });
+    }
+}
+
+// ======================================
+// 528 Hz + OPTIONAL ISOCHRONIC PULSE AUDIO ENGINE
+// ======================================
+let audioCtx = null;
+let carrierOsc = null;
+let pulseGain = null;
+let lfoOsc = null;
+let lfoDepthGain = null;
+let masterGain = null;
+let isAudioPlaying = false;
+
+
+//const carrierHz = 1.6180339887; 
+const carrierHz = 0;
+//const isochronicHz = 1.6180339887;    // Set to 0 for steady continuous 528 Hz tone; set > 0 (e.g., 7.83) for isochronic pulse
+const isochronicHz =  0;
+const isochronicDepth = 0.24; // Pulse depth from 0.0 to 1.0 (0.85 = deep rhythmic pulse, 0.5 = gentle shimmer)
+const audioVolume = 0.0005;     // Master volume (0.05 = soft, 0.15 = louder)
+
+function initAudio528() {
+    if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        const now = audioCtx.currentTime;
+
+        // 1. Main 528 Hz sine carrier
+        carrierOsc = audioCtx.createOscillator();
+        carrierOsc.type = "sine";
+        carrierOsc.frequency.setValueAtTime(carrierHz, now);
+
+        // 2. Isochronic pulse modulation stage
+        pulseGain = audioCtx.createGain();
+
+        if (isochronicHz > 0) {
+            // Oscillates smoothly around a center gain so volume pulses cleanly at isochronicHz
+            const centerLevel = 1.0 - (isochronicDepth * 0.5);
+            pulseGain.gain.setValueAtTime(centerLevel, now);
+
+            lfoOsc = audioCtx.createOscillator();
+            lfoOsc.type = "sine";
+            lfoOsc.frequency.setValueAtTime(isochronicHz, now);
+
+            lfoDepthGain = audioCtx.createGain();
+            lfoDepthGain.gain.setValueAtTime(isochronicDepth * 0.5, now);
+
+            lfoOsc.connect(lfoDepthGain);
+            lfoDepthGain.connect(pulseGain.gain);
+            lfoOsc.start();
+        } else {
+            // isochronicHz === 0 -> Flat unity gain (1.0) for steady, continuous 528 Hz tone
+            pulseGain.gain.setValueAtTime(1.0, now);
+        }
+
+        // 3. Master volume & smooth fade-in/fade-out stage
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+
+        carrierOsc.connect(pulseGain);
+        pulseGain.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        carrierOsc.start();
+    }
+}
+
+async function setAudioState(shouldPlay, showToast = true) {
+    initAudio528();
+
+    if (audioCtx.state === "suspended") {
+        try {
+            await audioCtx.resume();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    if (audioCtx.state !== "running") {
+        return false;
+    }
+
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+
+    if (shouldPlay) {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(audioVolume, now + 0.5);
+        isAudioPlaying = true;
+        if (showToast) showProgramToast("AUDIO: ON");
+    } else {
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+        isAudioPlaying = false;
+        if (showToast) showProgramToast("AUDIO: OFF");
+    }
+    return true;
+}
+
+function toggleAudio528() {
+    setAudioState(!isAudioPlaying, true);
+}
+
+// Auto-unlock fallback: if browser blocks sound on load, starts automatically on your very first tap/key
+let userManuallyMuted = false;
+
+function unlockAutoAudio() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+}
+
+document.addEventListener("click", unlockAutoAudio, { once: true });
+document.addEventListener("touchstart", unlockAutoAudio, { once: true });
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "m" && e.key !== "M") {
+        unlockAutoAudio();
+    }
+}, { once: true });
+
+// ======================================
+// 5. MAIN ANIMATION LOOP
+// ======================================
+function loop(timestamp){
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const dt = Math.min(50, timestamp - lastFrameTime);
+    lastFrameTime = timestamp;
+
+    if (!timerPaused) {
+        programRemainingSeconds -= dt / 1000;
+        if (programRemainingSeconds <= 0) {
+            applyProgram(currentProgramIndex + 1);
+        }
+    }
+
+    const frameScale = dt / (1000 / 60);
+    const cycleDuration = 151.7037037037037037037037037037;
+    const deltaPhase = ((1.1851851851851851851851851851852 * Math.PI) / (cycleDuration * 60)) ;
+
+    phase += deltaPhase;
+
+    const wave = Math.sin(phase);
+    const direction = wave >= 0 ? 1 : -1;
+    if(direction !== previousDirection){ sequenceDirection *= -1; }
+    previousDirection = direction;
+
+    const speed = Math.abs(wave);
+    const equivalentInterval = 148.14814814814814814814814814815 - speed * (148.14814814814814814814814814815 - 74.074074074074074074074074074074);
+    const baseStep = (30 / equivalentInterval) ;
+
+
+    const beatWave = Math.sin(2 * Math.PI * schumannHz * (timestamp / 1000));
+    const step = baseStep * (1 + pulseDepth * beatWave);
+
+    // 7.83 Hz upward white photonic shimmer
+    flashEl.style.opacity = Math.max(0, beatWave) * flashPeak;
+
+    if(direction > 0){ moveForward(step); } else { moveBackward(step); }
+
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+}
+
+// ======================================
+// 6. KEYBOARD & 4-WAY MOBILE SWIPE CONTROLS
+// ======================================
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex + 1);
+        showProgramToast();
+    } else if (e.key === "ArrowLeft") {
+        timerPaused = true;
+        applyProgram(currentProgramIndex - 1);
+        showProgramToast();
+    } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cycleFontMode(-1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cycleFontMode(1);
+        showProgramToast(fontModes[currentFontModeIndex].name);
+    } else if (e.code === "Space") {
+        e.preventDefault();
+        timerPaused = !timerPaused;
+        showProgramToast();
+    }   else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+         userManuallyMuted = isAudioPlaying;
+        toggleAudio528();
+    }
+
+});
+
+
+
+function enterFullscreen() {
+    if (!isAudioPlaying && !userManuallyMuted) {
+        setAudioState(true, false);
+    }
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+}
+  
+let swipeStartX = 0;
+let swipeStartY = 0;
+let isSwiping = false;
+let tapCount = 0;
+let tapTimer = null;
+const swipeThreshold = 35;
+
+window.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }
+}, { passive: false });
+
+window.addEventListener("touchmove", (e) => {
+    if (!isSwiping) return;
+    e.preventDefault();
+}, { passive: false });
+
+window.addEventListener("touchend", (e) => {
+    if (!isSwiping || e.changedTouches.length === 0) return;
+    isSwiping = false;
+
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const dx = endX - swipeStartX;
+    const dy = endY - swipeStartY;
+
+    // 1. Horizontal Swipe -> Change Color Program & Lock
+    if (Math.abs(dx) > swipeThreshold && Math.abs(dx) > Math.abs(dy)) {
+        timerPaused = true;
+        if (dx < 0) {
+            applyProgram(currentProgramIndex + 1);
+        } else {
+            applyProgram(currentProgramIndex - 1);
+        }
+        showProgramToast();
+        return;
+    }
+
+    // 2. Vertical Swipe -> Change Font / Light-Language Mode
+    if (Math.abs(dy) > swipeThreshold && Math.abs(dy) >= Math.abs(dx)) {
+        if (dy < 0) {
+            cycleFontMode(1);
+        } else {
+            cycleFontMode(-1);
+        }
+        showProgramToast(fontModes[currentFontModeIndex].name);
+        return;
+    }
+
+    // 3. Single / Double / Triple Tap Detection
+    if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+        enterFullscreen();
+        tapCount++;
+        clearTimeout(tapTimer);
+
+        if (tapCount === 3) {
+            // Triple-Tap (3 quick taps) -> Toggle 528 Hz Audio ON/OFF
+            tapCount = 0;
+            userManuallyMuted = isAudioPlaying;
+            toggleAudio528();
+        } else {
+            tapTimer = setTimeout(() => {
+                if (tapCount === 2) {
+                    // Double-Tap (2 quick taps) -> Pause/Resume Program Timer
+                    timerPaused = !timerPaused;
+                    showProgramToast();
+                }
+                tapCount = 0;
+            }, 350);
+        }
+    }
+}, { passive: false });
+
+
+window.addEventListener("click", enterFullscreen, { once: true });
+
+window.addEventListener("load", ()=>{
+    keepScreenAwake();
+ setAudioState(true, false);
+    updateResponsiveSizing();
+    applyProgram(0);
+    createTopItem();
+    sphereItems[0].level = levelCount - 1;
+    phase = Math.PI;
+    renderSphereGPU();
+    requestAnimationFrame(loop);
+});
+
+let wakeLock = null;
+
+async function keepScreenAwake() {
+    try {
+        wakeLock = await navigator.wakeLock.request("screen");
+    } catch (err) {}
+}
+
+document.addEventListener("visibilitychange", async () => {
+    if (wakeLock !== null && document.visibilityState === "visible") {
+        await keepScreenAwake();
+    }
+});
+</script>
+
+</body>
+</html>  
